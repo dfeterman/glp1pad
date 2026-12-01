@@ -426,9 +426,84 @@ checks.monRenalCombo = (await page.$$('#mon-renal-out .redflag')).length === 1
   && (await page.innerText('#mon-renal-out')).includes('Hold what is additive');
 // nothing on this tab persists
 checks.monNoPersist = await page.evaluate(() => {
-  const raw = localStorage.getItem('glp1pad_v1') || '';
+  // meta holds only timestamps and the last tab name; its digits can match a test value by chance
+  const st = JSON.parse(localStorage.getItem('glp1pad_v1') || '{}'); delete st.meta;
+  const raw = JSON.stringify(st);
   return !raw.includes('232') && !raw.includes('mon-') && !/"wt":\[/.test(raw);
 });
+
+// ---- navigation ----
+const activeTab = () => page.$$eval('section.tab.active', s => s.map(x => x.id).join());
+// clearing the search box returns to the tab you were on, never a blank page
+await page.click('nav.tabs button[data-tab="protect"]');
+await page.fill('#globalsearch', 'nausea');
+await page.fill('#globalsearch', '');
+checks.navSearchBack = (await activeTab()) === 'tab-protect';
+// Alt+digit jumps to a numbered tab
+await page.keyboard.press('Alt+5');
+checks.navAltDigit = (await activeTab()) === 'tab-monitor';
+// New patient needs a second click, then clears visit fields, keeps the tab and the library
+await page.click('nav.tabs button[data-tab="coverage"]');
+await page.fill('#cov-wt', '199');
+await page.click('.hdr-actions button:has-text("New patient")');
+checks.navNewPtArms = (await page.inputValue('#cov-wt')) === '199'
+  && (await page.innerText('.hdr-actions button >> nth=0')) === 'Clear all fields?';
+await Promise.all([page.waitForNavigation(), page.click('.hdr-actions button >> nth=0')]);
+await page.waitForFunction(() => typeof App !== 'undefined');
+checks.navNewPtClears = (await page.inputValue('#cov-wt')) === ''
+  && (await activeTab()) === 'tab-coverage'
+  && (await page.evaluate(() => DATA.phrases.length)) > 0;
+
+// ---- tabs 1 to 3 (label content) and typed-once weight and height ----
+await page.click('nav.tabs button[data-tab="start"]');
+checks.startGrid = (await page.$$('#start-grid tr')).length === 10
+  && (await page.$$eval('#start-grid tr:first-child th', t => t.length)) === 10;
+await page.fill('#start-wt', '232'); await page.fill('#start-ht', '65');
+checks.startBmi = (await page.innerText('#start-bmi-out')).startsWith('BMI 38.6');
+checks.carryOut = (await page.inputValue('#cov-wt')) === '232' && (await page.inputValue('#pr-ht')) === '65'
+  && (await page.inputValue('#cov-bmi')) === '38.6';
+await page.click('nav.tabs button[data-tab="protect"]');
+await page.fill('#pr-wt', '210');
+await page.click('nav.tabs button[data-tab="start"]');
+checks.carryBack = (await page.inputValue('#start-wt')) === '210' && (await page.inputValue('#cov-wt')) === '210';
+await page.click('#start-contra .chip[data-k="mtc-f"]');
+checks.startContra = (await page.$$('#start-contra-out .redflag')).length === 1
+  && (await page.innerText('#start-note')).includes('contraindication present');
+await page.click('#start-contra .chip[data-k="none"]');
+checks.startNone = (await page.$$('#start-contra-out .redflag')).length === 0
+  && (await page.innerText('#start-note')).includes('none present');
+// no screen on Start may name a dose
+checks.startNoDose = !/\d\s?mg\b/.test(await page.innerText('#start-body'));
+await page.evaluate(() => TITRATE.pick('wegovy'));
+await page.click('nav.tabs button[data-tab="titrate"]');
+await page.fill('#tit-start', '2026-12-07');
+const titText = await page.evaluate(() => TITRATE.text());
+checks.titSchedule = (await page.$$('#tit-table tr')).length === 6 && titText.includes('0.25 mg once weekly')
+  && titText.includes('Jan 4, 2027') && titText.includes('revised 6/2026');
+checks.titEveryDrug = await page.evaluate(() => GLP_LABELS.every(l => {
+  TITRATE.pick(l.k);
+  return document.querySelectorAll('#tit-table tr').length === l.sched.length + 1
+    && !!document.querySelector('#tit-out a[href^="https://dailymed.nlm.nih.gov/"]') && l.missed.length > 0;
+}));
+await page.click('nav.tabs button[data-tab="sidefx"]');
+await page.click('#sx-sx .chip >> nth=0'); await page.click('#sx-tier .chip[data-k="high"]');
+checks.sxNote = (await page.innerText('#sx-note')).includes('Severity: severe')
+  && (await page.innerText('#sx-note')).includes('asked about and absent');
+await page.click('#sx-flags .chip[data-k="panc"]');
+checks.sxFlag = (await page.$$('#sx-flag-out .redflag')).length === 1
+  && (await page.innerText('#sx-note')).includes('Red flags present');
+// nothing typed on these tabs reaches storage, and the file makes no network calls
+checks.noPhiStored = await page.evaluate(() => {
+  const st = JSON.parse(localStorage.getItem('glp1pad_v1') || '{}');
+  const raw = JSON.stringify({data: st.data, favs: st.favs});
+  return !raw.includes('2026-12-07') && !raw.includes('232') && !raw.includes('210')
+    && Object.keys(st).sort().join() === 'data,favs,meta,seededVersion'
+    && Object.keys(st.meta).every(k => ['firstRun','lastTab','lastExport','snoozeUntil'].includes(k))
+    && Object.entries(st.meta).every(([k, v]) => k === 'lastTab' ? /^[a-z]+$/.test(v) : typeof v === 'number')
+    && Object.keys(localStorage).length === 1 && sessionStorage.length === 0 && document.cookie === '';
+});
+checks.noNetwork = !/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|indexedDB/.test(
+  await page.evaluate(() => document.documentElement.outerHTML));
 
 console.log('load: ' + loadMs + ' ms   size: ' + (await page.evaluate(()=>document.documentElement.outerHTML.length)/1024).toFixed(1) + ' KB DOM');
 console.log('');

@@ -119,41 +119,35 @@
     padding:14px 18px; margin-bottom:12px; box-shadow:var(--shadow);}
   .comp-section h4{font-size:.85rem; text-transform:uppercase; letter-spacing:.06em;
     color:var(--accent-ink); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:10px;}
-  .comp-body{font-size:.92rem; white-space:pre-wrap; line-height:2;}
-  .comp-body input[type=text]{border:none; border-bottom:1.5px solid var(--accent); background:var(--accent-soft);
-    border-radius:4px 4px 0 0; padding:2px 7px; min-width:70px; outline:none;}
-  .comp-body select{border:1.5px solid var(--accent); background:var(--accent-soft); border-radius:6px; padding:2px 6px; outline:none;}
-  .comp-top{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
-  .comp-top h2{font-size:1.1rem;}
-  /* Modular notes: disease picker + section chips */
-  .modpick{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--accent-soft);
-    border:1.5px solid var(--accent); border-radius:var(--radius); padding:10px 14px; margin-bottom:10px;}
-  .modpick label{font-weight:700; font-size:.9rem;}
-  .modpick select{border:1.5px solid var(--accent); background:#fff; border-radius:6px;
-    padding:6px 10px; font-size:.95rem; font-weight:600; outline:none; min-width:230px;}
-  .modhint{font-size:.78rem; color:var(--muted); flex:1 1 240px;}
-  .secbar{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:14px;}
-  .seclab{font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; margin-right:2px;}
-  .secchip{border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:999px;
-    padding:3px 10px; font-size:.75rem; cursor:pointer; font-family:inherit;}
-  .secchip.on{border-color:var(--accent); background:var(--accent-soft); color:var(--ink); font-weight:600;}
-  .card.modcard{border-color:var(--accent); border-width:1.5px;}
 
-  /* Pre-chart */
-  .pc-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px;
-    margin-bottom:14px; box-shadow:var(--shadow);}
-  .pc-head{display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
-  .pc-num{background:var(--accent); color:#fff; border-radius:9px; width:34px; height:34px;
-    display:flex; align-items:center; justify-content:center; font-weight:700;}
   .pc-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
   @media(max-width:700px){.pc-grid{grid-template-columns:1fr;}}
   .pc-field label{font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); display:block; margin-bottom:4px;}
-  .pc-field input[type=text],.pc-field select,.pc-field textarea{width:100%; border:1px solid var(--line);
+  .pc-field{display:flex; flex-direction:column; justify-content:flex-end;}
+  .pc-field input[type=text],.pc-field input[type=number],.pc-field input[type=date],.pc-field select,.pc-field textarea{width:100%; border:1px solid var(--line);
     border-radius:8px; padding:7px 10px; outline:none; background:#fbf7f9;}
   .pc-field textarea{min-height:56px; resize:vertical;}
   .pc-field input:focus,.pc-field textarea:focus,.pc-field select:focus{border-color:var(--accent);}
   .pc-chips{display:flex; gap:6px; flex-wrap:wrap;}
-  .pc-actions{display:flex; gap:8px; justify-content:flex-end; margin-top:12px; flex-wrap:wrap;}
+  /* Coverage: on a wide screen the letter sits beside the form and stays in
+     view while you fill it, so nothing is scrolled past to see the result. */
+  @media(min-width:1100px){
+    .cov-split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,450px); gap:14px; align-items:start;}
+    .cov-letter{position:sticky; top:66px;}
+    .cov-letter .comp-section{display:flex; flex-direction:column; max-height:calc(100vh - 82px); margin-bottom:0;}
+    .cov-letter #cov-out{overflow-y:auto; min-height:120px;}
+  }
+  .cov-letter h4 span{flex:1;}
+  /* Label tables on Start and Titrate */
+  .lbl-table{border-collapse:collapse; width:100%;}
+  .lbl-table th{font-size:.68rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted);
+    text-align:center; padding:6px; border-bottom:1.5px solid var(--line); vertical-align:bottom; font-weight:700;}
+  .lbl-table td{padding:7px 6px; border-bottom:1px solid var(--line); text-align:center; color:var(--accent-ink); font-size:.74rem; font-weight:600;}
+  .lbl-table th:first-child, .lbl-table td:first-child{text-align:left; min-width:230px;}
+  .lbl-table td:first-child{color:var(--ink); font-size:.85rem; font-weight:400;}
+  .lbl-table tr.pick td{background:var(--accent-soft);}
+  .lbl-table.sched th, .lbl-table.sched td{text-align:left; font-size:.88rem; color:var(--ink); font-weight:400; padding:8px 10px;}
+  .lbl-table.sched th{font-size:.7rem; color:var(--muted); font-weight:700;}
 
   /* Settings */
   .set-block{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px;
@@ -173,9 +167,6 @@
   .savebadge{font-size:.75rem; color:var(--ok); background:var(--ok-soft); border-radius:999px; padding:3px 10px;}
   .warnbadge{font-size:.75rem; color:#92400e; background:#fef3c7; border-radius:999px; padding:3px 10px;}
 
-  .statinput{width:58px; border:none; font-size:1.3rem; color:var(--accent-ink); font-weight:700;
-    background:transparent; outline:none; border-bottom:1.5px dashed var(--line);}
-  .statinput:focus{border-bottom-color:var(--accent);}
 
   /* Quick launcher */
   #qwrap{position:fixed; inset:0; background:rgba(30,36,50,.35); z-index:150; display:none;
@@ -190,19 +181,12 @@
   .qrow .qkind{margin-left:auto; color:var(--muted); font-size:.75rem;}
   #qhint{padding:8px 18px; color:var(--muted); font-size:.75rem; border-top:1px solid var(--line);}
 
-  /* Drug cards */
-  .drugblock{margin-bottom:10px;}
-  .drugblock b{font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-ink); display:block; margin-bottom:2px;}
-  .drugblock.warn b{color:var(--both);}
-  .drugblock p{font-size:.9rem;}
   .langtoggle{display:inline-flex; border:1.5px solid var(--accent); border-radius:999px; overflow:hidden; margin-bottom:6px;}
   .langtoggle button{border:none; background:#fff; padding:5px 16px; font-size:.85rem; font-weight:600; color:var(--accent-ink);}
   .langtoggle button.on{background:var(--accent); color:#fff;}
   .langhint{font-size:.78rem; color:var(--accent-ink); margin-left:10px;}
   .esbadge{display:inline-block; font-size:.62rem; font-weight:700; letter-spacing:.04em; color:#fff;
     background:var(--accent); border-radius:5px; padding:2px 6px; margin-left:6px; vertical-align:2px;}
-  .micbtn{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink); font-weight:600; white-space:nowrap;}
-  .micbtn.rec{background:var(--both); border-color:var(--both); color:#fff; animation:micpulse 1.2s infinite;}
   .micbtn-off{opacity:.6;}
   /* FITT prescription grid. Frequency, Intensity, Time, Type as rows per
      modality, so the four questions are always answered in the same order. */
@@ -222,19 +206,6 @@
   .stat b{font-size:1.3rem; color:var(--accent-ink); line-height:1.25;}
   .stat span{font-size:.75rem; color:var(--muted); display:block;}
 
-  .calc-attr{margin:0 0 10px; padding:11px 15px; border-radius:10px; background:var(--card);
-    border:1px solid var(--line); font-size:.79rem; line-height:1.5; color:var(--muted);}
-  .calc-attr h5{font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-ink); margin-bottom:6px;}
-  .calc-attr p{margin:0 0 5px;}
-  .calc-attr p:last-child{margin-bottom:0;}
-  .calc-attr b{color:var(--ink); font-weight:600;}
-  .calc-attr .lic{color:var(--accent-ink);}
-  .calc-attr a, #calc-body a{color:var(--accent-ink); font-weight:600; text-decoration:underline; word-break:break-all;}
-  .calc-attr a:hover, #calc-body a:hover{opacity:.75;}
-  #dictbar{margin-bottom:12px; padding:9px 14px; border-radius:10px; font-size:.85rem;
-    background:var(--accent-soft); border:1px solid var(--accent); color:var(--accent-ink);}
-  #dictbar.bad{background:#fef3c7; border-color:#f2d48a; color:#92400e;}
-  @keyframes micpulse{0%,100%{opacity:1;} 50%{opacity:.55;}}
 
   #backupbar{display:none; max-width:1180px; margin:10px auto 0; padding:9px 16px; border-radius:10px;
     background:#fef3c7; border:1px solid #f2d48a; color:#92400e; font-size:.85rem;
@@ -268,9 +239,6 @@
   .actbadge.hold{background:var(--tender-soft); color:#92400e;}
   .actbadge.time{background:var(--swollen-soft); color:#1d4ed8;}
   .actbadge.none{background:var(--line); color:var(--muted);}
-  .po-dates{display:flex; gap:16px; flex-wrap:wrap; margin-top:8px;}
-  .po-dates div{font-size:.85rem;}
-  .po-dates b{display:block; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted);}
   kbd{background:var(--bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 6px; font-size:.8rem; font-family:inherit;}
 
   /* Small screens */
@@ -320,7 +288,6 @@
     #printpacket .foot{margin-top:12px; font-size:9pt; color:#555; border-top:1px solid #999; padding-top:5px;}
   }
 </style>
-</style>
 </head>
 <body>
 
@@ -330,6 +297,7 @@
     <input id="globalsearch" type="text" placeholder="Search phrases, handouts, codes… (like typing a dot phrase)">
   </div>
   <div class="hdr-actions">
+    <button class="btn small" title="Clear everything typed for this visit. Your library stays." onclick="App.newPatient(this)">New patient</button>
     <button class="btn small" title="How GLP-1 Pad works" onclick="App.help()">?</button>
     <button class="btn small" onclick="App.exportData()">Export</button>
     <button class="btn small" onclick="document.getElementById('importfile').click()">Import</button>
@@ -380,6 +348,8 @@
   <section class="tab" id="tab-coverage">
     <p class="tab-intro">Prior authorization letters, appeals, and a peer-to-peer sheet, built from fields you fill once. An ICD-10 picker feeds the letter. Payer criteria stay editable text, because plans differ and a letter that guesses a plan's rules is worse than one that quotes them.</p>
 
+    <div class="cov-split">
+    <div class="cov-form">
     <div class="comp-section">
       <h4><span>What are you writing</span></h4>
       <div class="pc-chips" id="cov-kind"></div>
@@ -473,12 +443,16 @@
         <textarea id="cov-meets" style="min-height:76px;" placeholder="Answer each criterion in the same order."></textarea></div>
     </div>
 
+    </div>
+    <div class="cov-letter">
     <div class="comp-section">
       <h4><span>The letter</span>
         <button class="btn small primary" onclick="COVER.copy()">Copy</button>
         <button class="btn small" onclick="COVER.print()">Print</button>
         <button class="btn small" onclick="COVER.reset()">Clear</button></h4>
       <div id="cov-out" class="filled" style="margin:0;"></div>
+    </div>
+    </div>
     </div>
 
     <h2 class="sect">Manufacturer savings and supply</h2>
@@ -2144,7 +2118,7 @@ function preview(body){
 
 // ====================== APP (tabs, modal, search, favorites) ======================
 const App = {
-  currentTab: "phrases",
+  currentTab: "start",
   showTab(name){
     document.querySelectorAll("section.tab").forEach(s=>s.classList.remove("active"));
     document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active", b.dataset.tab === name));
@@ -2152,8 +2126,18 @@ const App = {
     if (sec) sec.classList.add("active");
     this.currentTab = name;
     const sr = document.getElementById("tab-search"); if (sr) sr.classList.remove("active");
+    // Reopen on the tab you were last using. Only the tab name is kept.
+    if (sec && META.lastTab !== name) { META.lastTab = name; saveState(); }
   },
-  openModal(html){ document.getElementById("modal").innerHTML = ""; document.getElementById("overlay").classList.add("open"); },
+  // Everything typed for a visit lives in memory only, so a reload is the one
+  // reliable way to clear all of it at once. The library and the current tab survive.
+  // Two clicks, so a stray one cannot wipe a half-written letter.
+  newPatient(btn){
+    if (btn.dataset.armed) { location.reload(); return; }
+    const label = btn.textContent;
+    btn.dataset.armed = "1"; btn.textContent = "Clear all fields?"; btn.classList.add("danger");
+    setTimeout(()=>{ delete btn.dataset.armed; btn.textContent = label; btn.classList.remove("danger"); }, 3000);
+  },
   closeModal(){ document.getElementById("overlay").classList.remove("open"); },
 
   openFill(kind, id){
@@ -2188,6 +2172,11 @@ const App = {
     document.getElementById("overlay").classList.add("open");
     const f = fill.querySelector("input,select"); if (f) f.focus();
   },
+  // The dated footer every printed sheet carries, in the sheet's language.
+  printFoot(lang){
+    return (lang === "es" ? "Entregado el " : "Provided ") + new Date().toLocaleDateString() +
+      (lang === "es" ? ". Si tiene preguntas, llame al consultorio." : ". Questions? Call the office.");
+  },
   printSheet(title, text, lang){
     const body = text.replace(/\*\*\*/g, "________");
     document.getElementById("pr-title").textContent = title;
@@ -2197,9 +2186,7 @@ const App = {
     const fit = App.fitPrint(body);
     pre.style.fontSize = fit.size + "pt";
     pre.style.lineHeight = String(fit.lh);
-    document.getElementById("pr-foot").textContent =
-      (lang === "es" ? "Entregado el " : "Provided ") + new Date().toLocaleDateString() +
-      (lang === "es" ? ". Si tiene preguntas, llame al consultorio." : ". Questions? Call the office.");
+    document.getElementById("pr-foot").textContent = App.printFoot(lang);
     window.print();
   },
 
@@ -2208,8 +2195,7 @@ const App = {
   // leave with the same plan off a single sheet.
   printHalf(title, text, lang){
     const body = text.replace(/\*\*\*/g, "________");
-    const foot = (lang === "es" ? "Entregado el " : "Provided ") + new Date().toLocaleDateString() +
-      (lang === "es" ? ". Si tiene preguntas, llame al consultorio." : ". Questions? Call the office.");
+    const foot = App.printFoot(lang);
     const fit = App.fitPrint(body, 4.05);
     [["pr-title","pr-clinic","pr-body","pr-foot"], ["pr2-title","pr2-clinic","pr2-body","pr2-foot"]].forEach(ids=>{
       document.getElementById(ids[0]).textContent = title;
@@ -2287,6 +2273,7 @@ const App = {
     const h = document.createElement("h3"); h.textContent = "How GLP-1 Pad works"; modal.appendChild(h);
     const blocks = [
       ["Quick launcher", "Press . (period) or Ctrl+K anywhere. Type a shortcut like .glpstart or any name, hit Enter. Phrases without blanks copy instantly; everything else opens ready to fill."],
+      ["Moving around", "Alt+1 through Alt+8 jump to the numbered tabs. The app reopens on the tab you last used. New patient (top right) clears every field typed for the visit and keeps your library."],
       ["Blanks", "In any phrase or handout body: {dose} makes a fill-in box, {severity:mild|moderate|severe} makes a dropdown, *** makes a generic blank. Empty boxes copy as *** so you catch them in the note."],
       ["No dose recommendations", "GLP-1 Pad shows the escalation schedule printed in the label and works out the next calendar date. It never reads a patient and suggests a dose. That decision stays yours."],
       ["Where your work saves", "Everything you edit saves in this browser only, on this computer. Export (top right) writes your whole library to a file; Import loads it anywhere."],
@@ -2347,7 +2334,6 @@ const App = {
         document.getElementById("globalsearch").value = "";
         if (h.kind === "phrase") { App.showTab("document"); App.openFill("phrase", h.item.id); }
         else if (h.kind === "code") { copyText(h.item.code); }
-        else if (h.kind === "instruction") { App.showTab("educate"); App.openFill("instruction", h.item.id); }
         else { App.showTab("educate"); App.openFill("instruction", h.item.id); }
       };
       grid.appendChild(card);
@@ -4233,6 +4219,764 @@ const BILLING = {
   }
 };
 
+// ====================== LABEL DATA (tabs 1 to 3) ======================
+// DRAFT FOR CLINICIAN REVIEW. Everything in GLP_LABELS was paraphrased from the
+// DailyMed copy of each label at the revision shown in `rev`, read on 2026-11-30.
+// Section numbers are the label's own. Nothing here is a recommendation: the
+// schedules are the ones printed in section 2, and no code below reads a patient
+// value and returns a drug or a dose. Re-check each product against its current
+// label before release, and again whenever a label is revised.
+var GLP_WP = {
+  thy:  "Risk of thyroid C-cell tumors (boxed warning). Counsel on the risk and on symptoms: a neck mass, trouble swallowing, shortness of breath, persistent hoarseness.",
+  panc: "Acute pancreatitis. Observe for symptoms and discontinue if pancreatitis is suspected.",
+  gb:   "Acute gallbladder disease. If cholelithiasis or cholecystitis is suspected, gallbladder studies and clinical follow-up.",
+  hypo: "Hypoglycemia with insulin or an insulin secretagogue. Consider reducing the insulin or sulfonylurea dose and teach the signs.",
+  aki:  "Acute kidney injury from volume depletion. Monitor renal function in patients reporting GI reactions that could lead to volume depletion, especially during initiation and escalation.",
+  gi:   "Severe gastrointestinal adverse reactions. Not recommended in patients with severe gastroparesis.",
+  hs:   "Hypersensitivity reactions, including anaphylaxis and angioedema. Discontinue and treat per standard of care.",
+  dr:   "Diabetic retinopathy complications. Monitor patients with a history of diabetic retinopathy for progression.",
+  hr:   "Heart rate increase. Monitor at regular intervals and discontinue if a sustained increase in resting heart rate develops.",
+  asp:  "Pulmonary aspiration during general anesthesia or deep sedation. Instruct patients to tell their providers before any planned surgery or procedure.",
+  naion:"Unilateral decrease or loss of vision (NAION). If suspected, refer promptly to an ophthalmologist and consider discontinuing.",
+  pen:  "Never share a pen between patients, even if the needle is changed."
+};
+var GLP_CONTRA_MTC = "Personal or family history of medullary thyroid carcinoma, or Multiple Endocrine Neoplasia syndrome type 2";
+var GLP_ORAL_ADMIN = "Once daily in the morning on an empty stomach, with up to 4 ounces of plain water. Swallow whole. Wait at least 30 minutes before food, drink or other oral medicines. No more than one tablet a day.";
+var GLP_LABELS = [
+  {k:"ozempic", n:"Ozempic injection", g:"semaglutide", f:"once weekly, subcutaneous", rev:"5/2026",
+   url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+   sched:[
+     {t:"Weeks 1 to 4", d:"0.25 mg once weekly", off:0, note:"Initiation dose"},
+     {t:"After 4 weeks on 0.25 mg", d:"0.5 mg once weekly", off:28},
+     {t:"After at least 4 weeks on 0.5 mg, if additional glycemic control is needed", d:"1 mg once weekly", off:56, opt:true},
+     {t:"After at least 4 weeks on 1 mg, if additional glycemic control is needed", d:"2 mg once weekly", off:84, opt:true}
+   ],
+   maint:["Glycemic control: 0.5 mg, 1 mg or 2 mg once weekly.",
+          "Type 2 diabetes with chronic kidney disease: 1 mg once weekly, reached after at least 4 weeks on 0.5 mg.",
+          "Maximum 2 mg once weekly."],
+   tol:[],
+   missed:["Give the missed dose as soon as possible within 5 days.",
+           "If more than 5 days have passed, skip it and give the next dose on the regular day.",
+           "The weekly day can change if at least 2 days (48 hours) separate two doses."],
+   hyper:"semaglutide",
+   wp:{thy:"5.1", panc:"5.2", dr:"5.3", pen:"5.4", hypo:"5.5", aki:"5.6", gi:"5.7", hs:"5.8", gb:"5.9", asp:"5.10"},
+   common:"nausea, vomiting, diarrhea, abdominal pain, constipation",
+   preg:"Use in pregnancy only if the potential benefit justifies the risk to the fetus. Discontinue at least 2 months before a planned pregnancy (8.1, 8.3)."},
+
+  {k:"ozempictab", n:"Ozempic tablets", g:"semaglutide", f:"once daily, oral", rev:"1/2026",
+   url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98",
+   admin:GLP_ORAL_ADMIN + " Not interchangeable with Rybelsus milligram for milligram.",
+   sched:[
+     {t:"Days 1 to 30", d:"1.5 mg once daily", off:0, note:"Starting dose, not effective for glycemic control"},
+     {t:"Days 31 to 60", d:"4 mg once daily", off:30},
+     {t:"Day 61 or later, if additional glycemic control is needed", d:"9 mg once daily", off:60, opt:true}
+   ],
+   maint:["From day 61: stay at 4 mg once daily if no additional glycemic control is needed, or increase to 9 mg once daily if it is."],
+   tol:[],
+   missed:["Skip the missed dose and take the next dose the following day."],
+   sw:["To or from Rybelsus: not during days 1 to 30. After day 30, Rybelsus 7 mg corresponds to Ozempic tablets 4 mg, and 14 mg to 9 mg. Start the other product the day after stopping the first (2.3)."],
+   hyper:"semaglutide",
+   wp:{thy:"5.1", panc:"5.2", dr:"5.3", hypo:"5.4", aki:"5.5", gi:"5.6", hs:"5.7", gb:"5.8", asp:"5.9"},
+   common:"nausea, abdominal pain, diarrhea, decreased appetite, vomiting, constipation",
+   preg:"Use in pregnancy only if the potential benefit justifies the risk to the fetus. Breastfeeding is not recommended. Discontinue at least 2 months before a planned pregnancy (8.1 to 8.3)."},
+
+  {k:"rybelsus", n:"Rybelsus", g:"semaglutide", f:"once daily, oral", rev:"1/2026",
+   url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98",
+   admin:GLP_ORAL_ADMIN + " Not interchangeable with Ozempic tablets milligram for milligram.",
+   sched:[
+     {t:"Days 1 to 30", d:"3 mg once daily", off:0, note:"Starting dose, not effective for glycemic control"},
+     {t:"Days 31 to 60", d:"7 mg once daily", off:30},
+     {t:"Day 61 or later, if additional glycemic control is needed", d:"14 mg once daily", off:60, opt:true}
+   ],
+   maint:["From day 61: stay at 7 mg once daily if no additional glycemic control is needed, or increase to 14 mg once daily if it is."],
+   tol:[],
+   missed:["Skip the missed dose and take the next dose the following day."],
+   sw:["To or from Ozempic tablets: not during days 1 to 30. After day 30, Rybelsus 7 mg corresponds to Ozempic tablets 4 mg, and 14 mg to 9 mg. Start the other product the day after stopping the first (2.3)."],
+   hyper:"semaglutide",
+   wp:{thy:"5.1", panc:"5.2", dr:"5.3", hypo:"5.4", aki:"5.5", gi:"5.6", hs:"5.7", gb:"5.8", asp:"5.9"},
+   common:"nausea, abdominal pain, diarrhea, decreased appetite, vomiting, constipation",
+   preg:"Use in pregnancy only if the potential benefit justifies the risk to the fetus. Breastfeeding is not recommended. Discontinue at least 2 months before a planned pregnancy (8.1 to 8.3)."},
+
+  {k:"wegovy", n:"Wegovy injection", g:"semaglutide", f:"once weekly, subcutaneous", rev:"6/2026",
+   url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b",
+   sched:[
+     {t:"Weeks 1 to 4", d:"0.25 mg once weekly", off:0, note:"Starting dose"},
+     {t:"Weeks 5 to 8", d:"0.5 mg once weekly", off:28},
+     {t:"Weeks 9 to 12", d:"1 mg once weekly", off:56},
+     {t:"Weeks 13 to 16", d:"1.7 mg once weekly", off:84},
+     {t:"Week 17 onward", d:"maintenance dose, by indication", off:112}
+   ],
+   maint:["Cardiovascular risk reduction, adults: 2.4 mg (recommended) or 1.7 mg once weekly.",
+          "Weight reduction, adults: 2.4 mg (recommended) or 1.7 mg once weekly. If 2.4 mg has been tolerated for at least 4 weeks and more weight reduction is clinically indicated, the label allows an increase to a maximum of 7.2 mg once weekly (Wegovy HD pen only).",
+          "Weight reduction, age 12 and older: 2.4 mg (recommended) or 1.7 mg once weekly.",
+          "MASH, adults: 2.4 mg once weekly. If not tolerated, 1.7 mg once weekly, and consider going back up to 2.4 mg."],
+   tol:["If a dose is not tolerated during escalation, consider delaying escalation for 4 weeks."],
+   missed:["One missed dose, next dose more than 2 days away: give it as soon as possible.",
+           "One missed dose, next dose less than 2 days away: skip it and resume on the regular day.",
+           "Two or more consecutive missed doses: restart escalation at a lower dose to reduce GI adverse reactions."],
+   sw:["From Wegovy tablets 25 mg: start 2.4 mg weekly the day after the last tablet (2.5)."],
+   hyper:"semaglutide",
+   wp:{thy:"5.1", panc:"5.2", gb:"5.3", hypo:"5.4", aki:"5.5", gi:"5.6", hs:"5.7", dr:"5.8", hr:"5.9", asp:"5.10", pen:"5.11"},
+   common:"nausea, diarrhea, vomiting, constipation, abdominal pain, dysesthesia, headache, fatigue, dyspepsia, dizziness",
+   preg:"May cause fetal harm. For cardiovascular or weight indications, discontinue when pregnancy is recognized and at least 2 months before a planned pregnancy. For MASH, use in pregnancy only if the benefit justifies the fetal risk (8.1, 8.3)."},
+
+  {k:"wegovytab", n:"Wegovy tablets", g:"semaglutide", f:"once daily, oral", rev:"6/2026",
+   url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b",
+   admin:GLP_ORAL_ADMIN,
+   sched:[
+     {t:"Days 1 to 30", d:"1.5 mg once daily", off:0, note:"Starting dose"},
+     {t:"Days 31 to 60", d:"4 mg once daily", off:30},
+     {t:"Days 61 to 90", d:"9 mg once daily", off:60},
+     {t:"Day 91 onward", d:"25 mg once daily", off:90, note:"Maintenance"}
+   ],
+   maint:["Cardiovascular risk reduction and weight reduction, adults: 25 mg once daily."],
+   tol:["If a dose is not tolerated during escalation, consider delaying escalation.",
+        "If 25 mg is not tolerated, consider switching to Wegovy injection 1.7 mg once weekly."],
+   missed:["Skip the missed dose and take the next dose the following day."],
+   sw:["From Wegovy injection 2.4 mg: start 25 mg tablets one week after the last injection (2.5)."],
+   hyper:"semaglutide",
+   wp:{thy:"5.1", panc:"5.2", gb:"5.3", hypo:"5.4", aki:"5.5", gi:"5.6", hs:"5.7", dr:"5.8", hr:"5.9", asp:"5.10"},
+   common:"nausea, diarrhea, vomiting, constipation, abdominal pain, dysesthesia, headache, fatigue, dyspepsia, dizziness",
+   preg:"May cause fetal harm. Discontinue when pregnancy is recognized and at least 2 months before a planned pregnancy. Breastfeeding is not recommended during tablet treatment (8.1 to 8.3)."},
+
+  {k:"mounjaro", n:"Mounjaro", g:"tirzepatide", f:"once weekly, subcutaneous", rev:"8/2026",
+   url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+   sched:[
+     {t:"Starting dose", d:"2.5 mg once weekly", off:0},
+     {t:"After at least 4 weeks on 2.5 mg, if additional glycemic control is needed", d:"5 mg once weekly", off:28, opt:true},
+     {t:"After at least 4 weeks on 5 mg, if needed", d:"7.5 mg once weekly", off:56, opt:true},
+     {t:"After at least 4 weeks on 7.5 mg, if needed", d:"10 mg once weekly", off:84, opt:true},
+     {t:"After at least 4 weeks on 10 mg, if needed", d:"12.5 mg once weekly", off:112, opt:true},
+     {t:"After at least 4 weeks on 12.5 mg, if needed", d:"15 mg once weekly", off:140, opt:true}
+   ],
+   maint:["The label gives one rule: if additional glycemic control is needed, increase in 2.5 mg increments after at least 4 weeks on the current dose.",
+          "Maximum: 15 mg once weekly in adults, 10 mg once weekly in pediatric patients age 10 and older."],
+   tol:[],
+   missed:["Give the missed dose as soon as possible within 4 days (96 hours).",
+           "If more than 4 days have passed, skip it and give the next dose on the regular day.",
+           "The weekly day can change if at least 3 days (72 hours) separate two doses."],
+   hyper:"tirzepatide",
+   wp:{thy:"5.1", panc:"5.2", hypo:"5.3", hs:"5.4", aki:"5.5", gi:"5.6", dr:"5.7", gb:"5.8", asp:"5.9", pen:"5.10"},
+   common:"nausea, diarrhea, decreased appetite, vomiting, constipation, dyspepsia, abdominal pain",
+   oc:"Oral hormonal contraceptives: advise switching to a non-oral method, or adding a barrier method, for 4 weeks after initiation and for 4 weeks after each dose escalation (7.2).",
+   preg:"Use in pregnancy only if the potential benefit justifies the risk to the fetus (8.1)."},
+
+  {k:"zepbound", n:"Zepbound", g:"tirzepatide", f:"once weekly, subcutaneous", rev:"11/2026",
+   url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b",
+   sched:[
+     {t:"Weeks 1 to 4", d:"2.5 mg once weekly", off:0, note:"Initiation only, not an approved maintenance dose"},
+     {t:"After 4 weeks", d:"5 mg once weekly", off:28},
+     {t:"After at least 4 weeks on 5 mg", d:"7.5 mg once weekly", off:56, opt:true},
+     {t:"After at least 4 weeks on 7.5 mg", d:"10 mg once weekly", off:84, opt:true},
+     {t:"After at least 4 weeks on 10 mg", d:"12.5 mg once weekly", off:112, opt:true},
+     {t:"After at least 4 weeks on 12.5 mg", d:"15 mg once weekly", off:140, opt:true}
+   ],
+   maint:["Weight reduction and long-term maintenance: 5 mg, 10 mg or 15 mg once weekly.",
+          "Obstructive sleep apnea: 10 mg or 15 mg once weekly.",
+          "Maximum 15 mg once weekly for every indication."],
+   tol:["Consider tolerability when escalating. If a maintenance dose is not tolerated, consider a lower maintenance dose."],
+   missed:["Give the missed dose as soon as possible within 4 days (96 hours).",
+           "If more than 4 days have passed, skip it and give the next dose on the regular day.",
+           "The weekly day can change if at least 3 days (72 hours) separate two doses."],
+   hyper:"tirzepatide",
+   wp:{thy:"5.1", gi:"5.2", aki:"5.3", gb:"5.4", panc:"5.5", hs:"5.6", hypo:"5.7", dr:"5.8", naion:"5.9", asp:"5.10", pen:"5.11"},
+   common:"nausea, diarrhea, vomiting, constipation, abdominal pain, dyspepsia, injection site reactions, fatigue, hypersensitivity reactions, eructation, hair loss, gastroesophageal reflux disease",
+   oc:"Oral hormonal contraceptives: advise switching to a non-oral method, or adding a barrier method, for 4 weeks after initiation and for 4 weeks after each dose escalation (7.2, 8.3).",
+   preg:"Weight loss offers no benefit in pregnancy and may cause fetal harm. Discontinue when pregnancy is recognized (8.1)."},
+
+  {k:"victoza", n:"Victoza", g:"liraglutide", f:"once daily, subcutaneous", rev:"10/2025",
+   url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4&audience=professional",
+   sched:[
+     {t:"Week 1", d:"0.6 mg once daily", off:0, note:"Not effective for glycemic control in adults"},
+     {t:"After one week", d:"1.2 mg once daily", off:7},
+     {t:"After at least one week on 1.2 mg, if additional glycemic control is needed", d:"1.8 mg once daily", off:14, opt:true}
+   ],
+   maint:["Maximum 1.8 mg once daily.",
+          "Age 10 and older: start at 0.6 mg once daily. If more control is needed, increase in 0.6 mg steps after at least one week on the current dose, to a maximum of 1.8 mg."],
+   tol:[],
+   missed:["Resume with the next scheduled dose. No extra dose and no increased dose to make up for it.",
+           "If more than 3 days have passed since the last dose, reinitiate at 0.6 mg once daily. Titration from there is at the prescriber's discretion."],
+   hyper:"liraglutide",
+   wp:{thy:"5.1", panc:"5.2", pen:"5.3", hypo:"5.4", aki:"5.5", gi:"5.6", hs:"5.7", gb:"5.8", asp:"5.9"},
+   common:"nausea, diarrhea, vomiting, decreased appetite, dyspepsia, constipation",
+   preg:"Use in pregnancy only if the potential benefit justifies the risk to the fetus (8.1)."},
+
+  {k:"saxenda", n:"Saxenda", g:"liraglutide", f:"once daily, subcutaneous", rev:"6/2026",
+   url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3946d389-0926-4f77-a708-0acb8153b143",
+   sched:[
+     {t:"Week 1", d:"0.6 mg once daily", off:0},
+     {t:"Week 2", d:"1.2 mg once daily", off:7},
+     {t:"Week 3", d:"1.8 mg once daily", off:14},
+     {t:"Week 4", d:"2.4 mg once daily", off:21},
+     {t:"Week 5 onward", d:"3 mg once daily", off:28, note:"Maintenance"}
+   ],
+   maint:["Adults: 3 mg once daily. Lower doses are for titration only.",
+          "Adults: evaluate weight change 16 weeks after starting. The label says to discontinue if at least 4% of baseline body weight has not been lost.",
+          "Age 12 and older: 3 mg once daily, or 2.4 mg once daily if 3 mg is not tolerated. Escalation may take up to 8 weeks. Evaluate BMI 12 weeks after reaching the maintenance dose; the label says to discontinue if BMI has not fallen at least 1% from baseline."],
+   tol:["Adults: if an increased dose is not tolerated during escalation, consider delaying escalation about one additional week. Discontinue if 3 mg cannot be tolerated.",
+        "Age 12 and older: the dose may be lowered to the previous level during escalation. Discontinue if 2.4 mg is not tolerated."],
+   missed:["Resume with the next scheduled dose. No extra dose and no increased dose to make up for it.",
+           "If more than 3 days have passed since the last dose, reinitiate at 0.6 mg once daily and follow the escalation schedule again."],
+   hyper:"liraglutide",
+   wp:{thy:"5.1", panc:"5.2", gb:"5.3", hypo:"5.4", hr:"5.5", aki:"5.6", gi:"5.7", hs:"5.8", asp:"5.9"},
+   common:"nausea, diarrhea, constipation, vomiting, injection site reactions, headache, hypoglycemia, dyspepsia, fatigue, dizziness",
+   preg:"Weight loss offers no benefit in pregnancy and may cause fetal harm. Discontinue when pregnancy is recognized (8.1)."}
+];
+// Section 1 of each label, as a grid. A cell is the label's own qualifier, or
+// true where the indication is stated without one.
+var GLP_INDICATIONS = [
+  {k:"t2d", n:"Glycemic control in type 2 diabetes, adults",
+   p:{ozempic:true, ozempictab:true, rybelsus:true, mounjaro:true, victoza:true}},
+  {k:"t2dped", n:"Glycemic control in type 2 diabetes, age 10 and older",
+   p:{mounjaro:true, victoza:true}},
+  {k:"cvt2d", n:"Cardiovascular risk reduction in adults with type 2 diabetes",
+   p:{ozempic:"established CVD", ozempictab:"high risk", rybelsus:"high risk", mounjaro:"high risk", victoza:"established CVD"}},
+  {k:"ckd", n:"Kidney and cardiovascular outcomes in type 2 diabetes with CKD",
+   p:{ozempic:true}},
+  {k:"wt", n:"Weight reduction in adults with obesity, or overweight plus a weight-related condition",
+   p:{wegovy:true, wegovytab:true, zepbound:true, saxenda:true}},
+  {k:"wtped", n:"Weight reduction, age 12 and older with obesity",
+   p:{wegovy:true, saxenda:"over 60 kg"}},
+  {k:"cvob", n:"Cardiovascular risk reduction in adults with established CVD and obesity or overweight",
+   p:{wegovy:true, wegovytab:true}},
+  {k:"mash", n:"Noncirrhotic MASH with F2 to F3 fibrosis, adults",
+   p:{wegovy:"accelerated approval"}},
+  {k:"osa", n:"Moderate to severe obstructive sleep apnea in adults with obesity",
+   p:{zepbound:true}}
+];
+// Things a clinician checks before starting, each tied to a label section.
+var GLP_CAUTIONS = [
+  {k:"panc",  n:"History of pancreatitis", wp:"panc"},
+  {k:"gb",    n:"Gallbladder disease or gallstones", wp:"gb"},
+  {k:"hypo",  n:"On insulin or a sulfonylurea", wp:"hypo"},
+  {k:"gi",    n:"Severe gastroparesis", wp:"gi"},
+  {k:"dr",    n:"Diabetic retinopathy", wp:"dr"},
+  {k:"aki",   n:"Kidney disease or prone to dehydration", wp:"aki"},
+  {k:"asp",   n:"Surgery or sedation planned", wp:"asp"},
+  {k:"hs",    n:"Anaphylaxis or angioedema with another GLP-1 drug", wp:"hs",
+   extra:"The Saxenda label adds: use caution in a patient with prior anaphylaxis or angioedema on another GLP-1 receptor agonist."},
+  {k:"preg",  n:"Pregnant, planning pregnancy or breastfeeding", field:"preg"},
+  {k:"oc",    n:"Uses an oral contraceptive", field:"oc",
+   extra:"This instruction appears in the tirzepatide labels only."}
+];
+// Tier wording matches the Side effect visit phrase (.glpse) so the note and the
+// screen say the same thing. The tiers are a charting convention written for
+// this app, not label language; only the lines marked "Label:" come from a label.
+var GLP_TIERS = [
+  {k:"mild", n:"Mild", d:"no effect on intake or activity",
+   act:["Supportive measures and the handout.",
+        "Nothing in the labels calls for a change at this level."]},
+  {k:"mod", n:"Moderate", d:"intake reduced but tolerable",
+   act:["Supportive measures, and check fluid intake.",
+        "Label: when a dose is not tolerated during escalation, the next step can be delayed (Wegovy: consider 4 weeks. Saxenda: about one additional week. Zepbound: consider a lower maintenance dose)."]},
+  {k:"high", n:"Severe", d:"unable to keep fluids down or maintain intake",
+   act:["Assess for volume depletion.",
+        "Label: monitor renal function in patients reporting GI reactions that could lead to volume depletion.",
+        "Label: these drugs are not recommended in severe gastroparesis.",
+        "Go through the red flags below. Whether to hold, reduce or stop is your decision."]}
+];
+var GLP_SYMPTOMS = ["nausea", "vomiting", "diarrhea", "constipation", "reflux or dyspepsia", "abdominal pain",
+  "decreased appetite", "fatigue", "injection site reaction", "hair loss"];
+var GLP_FLAGS = [
+  {k:"panc",  n:"Severe persistent abdominal pain, with or without radiation to the back", wp:"panc"},
+  {k:"gb",    n:"Right upper quadrant pain, fever or jaundice", wp:"gb"},
+  {k:"aki",   n:"Cannot keep fluids down, or signs of dehydration", wp:"aki"},
+  {k:"hs",    n:"Swelling of the face or throat, trouble breathing, or widespread rash", wp:"hs"},
+  {k:"vis",   n:"New change in vision", wp:"dr", also:"naion"},
+  {k:"thy",   n:"Neck mass, trouble swallowing or persistent hoarseness", wp:"thy"},
+  {k:"hypo",  n:"Hypoglycemia on insulin or a sulfonylurea", wp:"hypo"},
+  {k:"hr",    n:"Sustained rise in resting heart rate", wp:"hr"}
+];
+
+// Small DOM helper shared by the three tabs below.
+function glpEl(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function glpLabel(k){ return GLP_LABELS.find(l=>l.k === k); }
+// "Ozempic injection 5.2 · Wegovy injection 5.2", for the products whose label carries the warning.
+function glpWhere(wpKey, only){
+  return GLP_LABELS.filter(l=>l.wp[wpKey] && (!only || l.k === only)).map(l=>l.n + " " + l.wp[wpKey]).join(" · ");
+}
+function glpCard(title, tag){
+  const box = glpEl("div", "comp-section");
+  const h4 = glpEl("h4"); h4.appendChild(glpEl("span", "", title));
+  if (tag) h4.appendChild(glpEl("span", "guidetag", tag));
+  box.appendChild(h4);
+  return box;
+}
+function glpSource(l){
+  const p = glpEl("p", "hint"); p.style.margin = "10px 0 0";
+  p.appendChild(document.createTextNode("Source: " + l.n + " prescribing information, revised " + l.rev + ". "));
+  const a = glpEl("a", "", "Open the label on DailyMed");
+  a.href = l.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  a.style.cssText = "color:var(--accent-ink); font-weight:600;";
+  p.appendChild(a);
+  return p;
+}
+const GLP_DRAFT = "Draft for clinician review. Label content is paraphrased from the DailyMed revision named beside it and can be out of date the day a label changes. Verify against current prescribing information before acting on it. Nothing typed on this tab is saved.";
+
+// ====================== START (tab 1) ======================
+const START = {
+  ind: "", contra: [], caut: [], comorb: [], screened: false,
+
+  init(){
+    const host = document.getElementById("start-body");
+    if (!host) return;
+    host.innerHTML = "";
+
+    // ---------- indications ----------
+    const c1 = glpCard("Labeled indications", "section 1 of each label");
+    const pick = glpEl("div", "pc-chips"); pick.id = "start-ind";
+    GLP_INDICATIONS.forEach(i=>{
+      const b = glpEl("button", "chip", i.n); b.dataset.k = i.k; b.style.textAlign = "left";
+      b.onclick = ()=>{ this.ind = this.ind === i.k ? "" : i.k; this.indOut(); };
+      pick.appendChild(b);
+    });
+    c1.appendChild(pick);
+    const out1 = glpEl("div"); out1.id = "start-ind-out"; out1.style.marginTop = "12px"; c1.appendChild(out1);
+    const wrap = glpEl("div"); wrap.style.cssText = "overflow-x:auto; margin-top:12px;";
+    const tbl = glpEl("table", "lbl-table"); tbl.id = "start-grid";
+    const hr = glpEl("tr"); hr.appendChild(glpEl("th", "", "Indication"));
+    GLP_LABELS.forEach(l=>hr.appendChild(glpEl("th", "", l.n)));
+    tbl.appendChild(hr);
+    GLP_INDICATIONS.forEach(i=>{
+      const tr = glpEl("tr"); tr.dataset.k = i.k;
+      tr.appendChild(glpEl("td", "", i.n));
+      GLP_LABELS.forEach(l=>{
+        const v = i.p[l.k];
+        const td = glpEl("td", v ? "yes" : "", v === true ? "●" : (v || ""));
+        if (v) td.title = l.n + ": labeled";
+        tr.appendChild(td);
+      });
+      tbl.appendChild(tr);
+    });
+    wrap.appendChild(tbl); c1.appendChild(wrap);
+    const lou = glpEl("p", "hint", "Every label advises against combining its drug with another product containing the same drug or with any other GLP-1 receptor agonist. A filled dot means the indication is stated in section 1; words in a cell are the label's own qualifier.");
+    lou.style.margin = "10px 0 0"; c1.appendChild(lou);
+    host.appendChild(c1);
+
+    // ---------- BMI ----------
+    const c2 = glpCard("BMI and weight-related conditions", "numbers only, no identifiers");
+    const grid = glpEl("div", "pc-grid"); grid.style.gridTemplateColumns = "repeat(auto-fit,minmax(170px,1fr))";
+    [["start-wt", "Weight (lb)", "0.1", "e.g. 232"], ["start-ht", "Height (in)", "0.25", "e.g. 65"]].forEach(([id, lab, step, ph])=>{
+      const f = glpEl("div", "pc-field"); f.appendChild(glpEl("label", "", lab));
+      const inp = glpEl("input"); inp.type = "number"; inp.id = id; inp.min = "0"; inp.step = step; inp.placeholder = ph;
+      inp.addEventListener("input", ()=>this.bmiOut());
+      f.appendChild(inp); grid.appendChild(f);
+    });
+    c2.appendChild(grid);
+    const ch = glpEl("div", "pc-chips"); ch.id = "start-comorb"; ch.style.marginTop = "12px";
+    (typeof COVER !== "undefined" ? COVER.COMORB : []).forEach(name=>{
+      const b = glpEl("button", "chip", name);
+      b.onclick = ()=>{
+        const j = this.comorb.indexOf(name);
+        if (j > -1) this.comorb.splice(j, 1); else this.comorb.push(name);
+        b.classList.toggle("on", this.comorb.indexOf(name) > -1); this.bmiOut();
+      };
+      ch.appendChild(b);
+    });
+    c2.appendChild(ch);
+    const out2 = glpEl("div", "filled"); out2.id = "start-bmi-out"; out2.style.margin = "12px 0 0"; c2.appendChild(out2);
+    const n2 = glpEl("p", "hint", "Current labels say obesity, and overweight with at least one weight-related comorbid condition, without printing a BMI number in section 1. The registration trials enrolled a BMI of 30 or more, or 27 or more with a comorbidity, and most payer policies quote those figures. Weight and height carry to Coverage and Protect so they are typed once.");
+    n2.style.margin = "10px 0 0"; c2.appendChild(n2);
+    host.appendChild(c2);
+
+    // ---------- contraindications ----------
+    const c3 = glpCard("Contraindication screen", "section 4 of each label");
+    const p3 = glpEl("p", "hint", "Tap anything that is present. If you asked and none apply, tap the last chip so the note can say so."); p3.style.margin = "0 0 9px";
+    c3.appendChild(p3);
+    const cc = glpEl("div", "pc-chips"); cc.id = "start-contra";
+    [["mtc-p", "Personal history of medullary thyroid carcinoma"], ["mtc-f", "Family history of medullary thyroid carcinoma"],
+     ["men2", "Multiple Endocrine Neoplasia syndrome type 2"], ["hyper", "Prior serious hypersensitivity to the drug or its ingredients"]].forEach(([k, n])=>{
+      const b = glpEl("button", "chip", n); b.dataset.k = k;
+      b.onclick = ()=>{
+        const j = this.contra.indexOf(k);
+        if (j > -1) this.contra.splice(j, 1); else this.contra.push(k);
+        if (this.contra.length) this.screened = false;
+        this.contraOut();
+      };
+      cc.appendChild(b);
+    });
+    const none = glpEl("button", "chip", "Asked, none present"); none.dataset.k = "none";
+    none.onclick = ()=>{ this.screened = !this.screened; if (this.screened) this.contra = []; this.contraOut(); };
+    cc.appendChild(none);
+    c3.appendChild(cc);
+    const o3 = glpEl("div"); o3.id = "start-contra-out"; c3.appendChild(o3);
+    host.appendChild(c3);
+
+    // ---------- cautions ----------
+    const c4 = glpCard("Before the first dose", "sections 5, 7 and 8");
+    const p4 = glpEl("p", "hint", "None of these is a contraindication. Tap what applies to see what the labels say about it."); p4.style.margin = "0 0 9px";
+    c4.appendChild(p4);
+    const ca = glpEl("div", "pc-chips"); ca.id = "start-caut";
+    GLP_CAUTIONS.forEach(c=>{
+      const b = glpEl("button", "chip", c.n); b.dataset.k = c.k;
+      b.onclick = ()=>{
+        const j = this.caut.indexOf(c.k);
+        if (j > -1) this.caut.splice(j, 1); else this.caut.push(c.k);
+        b.classList.toggle("on", this.caut.indexOf(c.k) > -1); this.cautOut();
+      };
+      ca.appendChild(b);
+    });
+    c4.appendChild(ca);
+    const o4 = glpEl("div"); o4.id = "start-caut-out"; c4.appendChild(o4);
+    host.appendChild(c4);
+
+    // ---------- the note ----------
+    const c5 = glpEl("div", "comp-section");
+    const h5 = glpEl("h4"); const s5 = glpEl("span", "", "Screen summary for the note"); s5.style.flex = "1"; h5.appendChild(s5);
+    const cp = glpEl("button", "btn small primary", "Copy"); cp.onclick = ()=>copyText(document.getElementById("start-note").textContent);
+    const cl = glpEl("button", "btn small", "Clear"); cl.onclick = ()=>this.reset();
+    h5.appendChild(cp); h5.appendChild(cl); c5.appendChild(h5);
+    const note = glpEl("div", "filled"); note.id = "start-note"; note.style.margin = "0"; c5.appendChild(note);
+    host.appendChild(c5);
+
+    host.appendChild(glpEl("p", "modfoot", GLP_DRAFT + " This tab names no drug to prescribe and no dose."));
+    this.indOut(); this.bmiOut(); this.contraOut(); this.cautOut();
+  },
+
+  reset(){
+    this.ind = ""; this.contra = []; this.caut = []; this.comorb = []; this.screened = false;
+    ["start-wt", "start-ht"].forEach(id=>{ const e = document.getElementById(id); if (e) e.value = ""; });
+    document.querySelectorAll("#start-comorb .chip, #start-caut .chip").forEach(c=>c.classList.remove("on"));
+    this.indOut(); this.bmiOut(); this.contraOut(); this.cautOut();
+  },
+
+  indOut(){
+    document.querySelectorAll("#start-ind .chip").forEach(c=>c.classList.toggle("on", c.dataset.k === this.ind));
+    document.querySelectorAll("#start-grid tr").forEach(r=>r.classList.toggle("pick", !!this.ind && r.dataset.k === this.ind));
+    const out = document.getElementById("start-ind-out"); out.innerHTML = "";
+    const i = GLP_INDICATIONS.find(x=>x.k === this.ind);
+    if (!i) { this.note(); return; }
+    out.appendChild(glpEl("p", "hint", "Labeled for this indication. Tap one to read its schedule:"));
+    const row = glpEl("div", "pc-chips"); row.style.marginTop = "6px";
+    GLP_LABELS.filter(l=>i.p[l.k]).forEach(l=>{
+      const b = glpEl("button", "chip", l.n + (i.p[l.k] === true ? "" : " (" + i.p[l.k] + ")"));
+      b.title = l.g + ", " + l.f;
+      b.onclick = ()=>{ if (typeof TITRATE !== "undefined") TITRATE.pick(l.k); App.showTab("titrate"); };
+      row.appendChild(b);
+    });
+    out.appendChild(row);
+    this.note();
+  },
+
+  bmi(){
+    const w = parseFloat((document.getElementById("start-wt") || {}).value);
+    const h = parseFloat((document.getElementById("start-ht") || {}).value);
+    if (!(w > 0) || !(h > 0)) return null;
+    return (w / (h * h)) * 703;
+  },
+  bmiText(){
+    const b = this.bmi();
+    if (b === null) return "";
+    const band = b >= 30 ? "in the obesity range (30 or above)" : b >= 27 ? "in the overweight range, at or above 27"
+      : b >= 25 ? "in the overweight range, below 27" : "below 25";
+    let t = "BMI " + b.toFixed(1) + ", " + band + ".";
+    if (this.comorb.length) t += " Weight-related conditions documented: " + this.comorb.join(", ") + ".";
+    else if (b >= 25 && b < 30) t += " No weight-related condition selected.";
+    return t;
+  },
+  bmiOut(){
+    const out = document.getElementById("start-bmi-out"); if (!out) return;
+    out.textContent = this.bmiText() || "Enter weight and height for the BMI.";
+    this.note();
+  },
+
+  contraOut(){
+    document.querySelectorAll("#start-contra .chip").forEach(c=>
+      c.classList.toggle("on", c.dataset.k === "none" ? this.screened : this.contra.indexOf(c.dataset.k) > -1));
+    const out = document.getElementById("start-contra-out"); out.innerHTML = "";
+    const mtc = this.contra.some(k=>k !== "hyper"), hyper = this.contra.indexOf("hyper") > -1;
+    if (mtc || hyper) {
+      const box = glpEl("div", "redflag");
+      box.appendChild(glpEl("h4", "", "Contraindicated per the label"));
+      const ul = glpEl("ul");
+      if (mtc) ul.appendChild(glpEl("li", "", GLP_CONTRA_MTC + ": section 4 of every label on this tab (" + GLP_LABELS.map(l=>l.n).join(", ") + ")."));
+      if (hyper) ul.appendChild(glpEl("li", "", "Prior serious hypersensitivity: section 4 contraindicates each product that contains that drug or excipient (semaglutide, tirzepatide or liraglutide)."));
+      box.appendChild(ul); out.appendChild(box);
+    }
+    this.note();
+  },
+
+  cautLines(k){
+    const c = GLP_CAUTIONS.find(x=>x.k === k); const L = [];
+    if (c.wp) { L.push(GLP_WP[c.wp]); L.push("Where: " + glpWhere(c.wp) + "."); }
+    if (c.field) GLP_LABELS.forEach(l=>{ if (l[c.field]) L.push(l.n + ": " + l[c.field]); });
+    if (c.extra) L.push(c.extra);
+    return L;
+  },
+  cautOut(){
+    const out = document.getElementById("start-caut-out"); out.innerHTML = "";
+    this.caut.forEach(k=>{
+      const c = GLP_CAUTIONS.find(x=>x.k === k);
+      const box = glpEl("div"); box.style.cssText = "border-top:1px solid var(--line); margin-top:10px; padding-top:9px;";
+      const b = glpEl("b", "", c.n); b.style.fontSize = ".88rem"; box.appendChild(b);
+      this.cautLines(k).forEach(t=>{ const p = glpEl("p", "", t); p.style.cssText = "font-size:.86rem; margin-top:4px;"; box.appendChild(p); });
+      out.appendChild(box);
+    });
+    this.note();
+  },
+
+  note(){
+    const el = document.getElementById("start-note"); if (!el) return;
+    const L = [];
+    const i = GLP_INDICATIONS.find(x=>x.k === this.ind);
+    if (i) L.push("Indication under consideration: " + i.n.charAt(0).toLowerCase() + i.n.slice(1) + ".");
+    const b = this.bmiText(); if (b) L.push(b);
+    const names = {"mtc-p":"personal history of medullary thyroid carcinoma", "mtc-f":"family history of medullary thyroid carcinoma",
+      "men2":"MEN 2", "hyper":"prior serious hypersensitivity to the drug or its ingredients"};
+    if (this.contra.length) L.push("Label contraindication present: " + this.contra.map(k=>names[k]).join("; ") + ".");
+    else if (this.screened) L.push("Asked about personal and family history of medullary thyroid carcinoma, MEN 2, and prior serious hypersensitivity to this drug class: none present.");
+    if (this.caut.length) L.push("Reviewed before starting: " + this.caut.map(k=>GLP_CAUTIONS.find(x=>x.k === k).n.toLowerCase()).join("; ") + ".");
+    el.textContent = L.length ? L.join("\n") : "Tap an indication, enter the numbers, and work through the screen. The summary builds here.";
+  }
+};
+
+// ====================== TITRATE (tab 2) ======================
+const TITRATE = {
+  drug: "",
+
+  init(){
+    const host = document.getElementById("titrate-body");
+    if (!host) return;
+    host.innerHTML = "";
+    const c1 = glpCard("Which label", "pick the product you prescribed");
+    const row = glpEl("div", "pc-chips"); row.id = "tit-drug";
+    GLP_LABELS.forEach(l=>{
+      const b = glpEl("button", "chip", l.n); b.dataset.k = l.k; b.title = l.g + ", " + l.f;
+      b.onclick = ()=>this.pick(l.k);
+      row.appendChild(b);
+    });
+    c1.appendChild(row);
+    const g = glpEl("div", "pc-grid"); g.style.cssText = "grid-template-columns:repeat(auto-fit,minmax(190px,240px)); margin-top:12px;";
+    const f = glpEl("div", "pc-field"); f.appendChild(glpEl("label", "", "First dose date"));
+    const d = glpEl("input"); d.type = "date"; d.id = "tit-start";
+    d.addEventListener("input", ()=>this.render()); d.addEventListener("change", ()=>this.render());
+    f.appendChild(d); g.appendChild(f); c1.appendChild(g);
+    host.appendChild(c1);
+    const out = glpEl("div"); out.id = "tit-out"; host.appendChild(out);
+    host.appendChild(glpEl("p", "modfoot", GLP_DRAFT + " The table is the schedule printed in section 2 of the label. Dates are arithmetic on the first dose date and show the earliest day the label allows each step. Which step a patient takes, and when, is your decision."));
+    this.render();
+  },
+
+  pick(k){ this.drug = k; this.render(); },
+  L(){ return glpLabel(this.drug); },
+  startDate(){
+    const v = (document.getElementById("tit-start") || {}).value;
+    if (!v) return null;
+    const p = v.split("-").map(Number);
+    const dt = new Date(p[0], p[1] - 1, p[2]);
+    return isNaN(dt) ? null : dt;
+  },
+  dateFor(off){
+    const s = this.startDate(); if (!s) return "";
+    const dt = new Date(s.getFullYear(), s.getMonth(), s.getDate() + off);
+    return dt.toLocaleDateString(undefined, {weekday:"short", year:"numeric", month:"short", day:"numeric"});
+  },
+
+  text(){
+    const l = this.L(); if (!l) return "";
+    const s = this.startDate(); const T = [];
+    T.push(l.n + " (" + l.g + "), escalation schedule as printed in the label revised " + l.rev + ".");
+    if (s) T.push("First dose: " + this.dateFor(0) + ".");
+    l.sched.forEach(r=>{
+      T.push("- " + r.t + ": " + r.d + (s ? " (" + (r.off ? "no earlier than " : "") + this.dateFor(r.off) + ")" : "") + ".");
+    });
+    l.maint.forEach(m=>T.push(m));
+    return T.join("\n");
+  },
+
+  render(){
+    document.querySelectorAll("#tit-drug .chip").forEach(c=>c.classList.toggle("on", c.dataset.k === this.drug));
+    const out = document.getElementById("tit-out"); if (!out) return;
+    out.innerHTML = "";
+    const l = this.L();
+    if (!l) { out.appendChild(glpEl("div", "empty", "Pick a product to read its labeled schedule.")); return; }
+    const hasDate = !!this.startDate();
+
+    const c = glpEl("div", "comp-section");
+    const h4 = glpEl("h4"); const sp = glpEl("span", "", l.n + ", labeled escalation"); sp.style.flex = "1"; h4.appendChild(sp);
+    const cp = glpEl("button", "btn small primary", "Copy schedule"); cp.onclick = ()=>copyText(this.text());
+    h4.appendChild(cp); c.appendChild(h4);
+    const sub = glpEl("p", "hint", l.g + ", " + l.f + "."); sub.style.margin = "0 0 9px"; c.appendChild(sub);
+    if (l.admin) { const a = glpEl("p", "", l.admin); a.style.cssText = "font-size:.88rem; margin-bottom:10px;"; c.appendChild(a); }
+    const wrap = glpEl("div"); wrap.style.overflowX = "auto";
+    const tbl = glpEl("table", "lbl-table sched"); tbl.id = "tit-table";
+    const hr = glpEl("tr");
+    ["When, per the label", "Dose", hasDate ? "Earliest date" : "Date"].forEach(t=>hr.appendChild(glpEl("th", "", t)));
+    tbl.appendChild(hr);
+    l.sched.forEach(r=>{
+      const tr = glpEl("tr");
+      const td1 = glpEl("td", "", r.t);
+      if (r.note) { const n = glpEl("div", "", r.note); n.style.cssText = "font-size:.76rem; color:var(--muted);"; td1.appendChild(n); }
+      tr.appendChild(td1);
+      const td2 = glpEl("td"); td2.appendChild(glpEl("b", "", r.d));
+      if (r.opt) { const o = glpEl("span", "actbadge none", "if needed"); o.style.marginLeft = "8px"; td2.appendChild(o); }
+      tr.appendChild(td2);
+      tr.appendChild(glpEl("td", "", hasDate ? this.dateFor(r.off) : "enter a first dose date"));
+      tbl.appendChild(tr);
+    });
+    wrap.appendChild(tbl); c.appendChild(wrap);
+    c.appendChild(glpSource(l));
+    out.appendChild(c);
+
+    const block = (title, lines, tag)=>{
+      if (!lines || !lines.length) return;
+      const b = glpCard(title, tag);
+      const ul = glpEl("ul"); ul.style.cssText = "padding-left:18px; font-size:.9rem; line-height:1.7;";
+      lines.forEach(t=>ul.appendChild(glpEl("li", "", t)));
+      b.appendChild(ul); out.appendChild(b);
+    };
+    block("Maintenance, as labeled", l.maint, "section 2");
+    block("If a dose is not tolerated", l.tol, "section 2");
+    block("Missed dose", l.missed, "section 2");
+    block("Switching", l.sw, "section 2");
+    const more = [];
+    if (l.oc) more.push(l.oc);
+    if (l.preg) more.push(l.preg);
+    block("Contraception and pregnancy", more, "sections 7 and 8");
+  }
+};
+
+// ====================== SIDE EFFECTS (tab 3) ======================
+const SIDEFX = {
+  drug: "", sx: [], tier: "", flags: [],
+
+  init(){
+    const host = document.getElementById("sidefx-body");
+    if (!host) return;
+    host.innerHTML = "";
+    const chips = (id, items, label, on)=>{
+      const row = glpEl("div", "pc-chips"); row.id = id;
+      items.forEach(it=>{
+        const b = glpEl("button", "chip", label(it)); b.dataset.k = it.k || it; b.style.textAlign = "left";
+        b.onclick = ()=>on(it.k || it);
+        row.appendChild(b);
+      });
+      return row;
+    };
+    const toggle = (arr, k)=>{ const j = arr.indexOf(k); if (j > -1) arr.splice(j, 1); else arr.push(k); };
+
+    const c0 = glpCard("Which drug", "optional, narrows the label references");
+    c0.appendChild(chips("sx-drug", GLP_LABELS, l=>l.n, k=>{ this.drug = this.drug === k ? "" : k; this.render(); }));
+    const cm = glpEl("p", "hint"); cm.id = "sx-common"; cm.style.margin = "10px 0 0"; c0.appendChild(cm);
+    host.appendChild(c0);
+
+    const c1 = glpCard("Symptoms", "tap all that apply");
+    c1.appendChild(chips("sx-sx", GLP_SYMPTOMS, s=>s, k=>{ toggle(this.sx, k); this.render(); }));
+    host.appendChild(c1);
+
+    const c2 = glpCard("Severity", "charting tiers, not label language");
+    c2.appendChild(chips("sx-tier", GLP_TIERS, t=>t.n + ": " + t.d, k=>{ this.tier = this.tier === k ? "" : k; this.render(); }));
+    const to = glpEl("div"); to.id = "sx-tier-out"; c2.appendChild(to);
+    host.appendChild(c2);
+
+    const c3 = glpCard("Red flags", "sections 5 of the labels");
+    const p3 = glpEl("p", "hint", "Ask about each. Tap any that is present."); p3.style.margin = "0 0 9px"; c3.appendChild(p3);
+    c3.appendChild(chips("sx-flags", GLP_FLAGS, f=>f.n, k=>{ toggle(this.flags, k); this.render(); }));
+    const fo = glpEl("div"); fo.id = "sx-flag-out"; c3.appendChild(fo);
+    host.appendChild(c3);
+
+    const c4 = glpEl("div", "comp-section");
+    const h4 = glpEl("h4"); const s4 = glpEl("span", "", "For the note"); s4.style.flex = "1"; h4.appendChild(s4);
+    const cp = glpEl("button", "btn small primary", "Copy"); cp.onclick = ()=>copyText(document.getElementById("sx-note").textContent);
+    const cl = glpEl("button", "btn small", "Clear"); cl.onclick = ()=>{ this.drug = ""; this.sx = []; this.tier = ""; this.flags = []; this.render(); };
+    h4.appendChild(cp); h4.appendChild(cl); c4.appendChild(h4);
+    const note = glpEl("div", "filled"); note.id = "sx-note"; note.style.margin = "0"; c4.appendChild(note);
+    const acts = glpEl("div"); acts.style.cssText = "display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;";
+    [["Open the side effect visit phrase", ()=>App.openFill("phrase", "p-se")],
+     ["Handout: eating when you feel sick", ()=>App.openFill("instruction", "h-nausea")],
+     ["Handout: drinking enough", ()=>App.openFill("instruction", "h-hydration")],
+     ["Handout: when to call us", ()=>App.openFill("instruction", "h-call")]].forEach(([t, fn])=>{
+      const b = glpEl("button", "btn small", t); b.onclick = fn; acts.appendChild(b);
+    });
+    c4.appendChild(acts);
+    host.appendChild(c4);
+
+    host.appendChild(glpEl("p", "modfoot", GLP_DRAFT + " The three severity tiers are a charting convention written for this app. Lines marked Label come from the prescribing information; nothing here tells you to hold, reduce or stop a drug."));
+    this.render();
+  },
+
+  flagLines(f){
+    const here = glpWhere(f.wp, this.drug);
+    const L = here ? [GLP_WP[f.wp], "Where: " + here + "."]
+      : ["Not a listed warning in the " + glpLabel(this.drug).n + " label. Other labels carry it: " + glpWhere(f.wp) + "."];
+    if (f.also && (!this.drug || glpLabel(this.drug).wp[f.also])) {
+      L.push(GLP_WP[f.also]); L.push("Where: " + glpWhere(f.also, this.drug) + ".");
+    }
+    return L;
+  },
+
+  render(){
+    const on = (id, test)=>document.querySelectorAll("#" + id + " .chip").forEach(c=>c.classList.toggle("on", test(c.dataset.k)));
+    on("sx-drug", k=>k === this.drug);
+    on("sx-sx", k=>this.sx.indexOf(k) > -1);
+    on("sx-tier", k=>k === this.tier);
+    on("sx-flags", k=>this.flags.indexOf(k) > -1);
+    const l = glpLabel(this.drug);
+    const cm = document.getElementById("sx-common");
+    if (cm) cm.textContent = l ? "Most common adverse reactions in the " + l.n + " label (5% or more): " + l.common + "." : "";
+
+    const to = document.getElementById("sx-tier-out"); to.innerHTML = "";
+    const t = GLP_TIERS.find(x=>x.k === this.tier);
+    if (t) {
+      const box = glpEl("div"); box.style.marginTop = "12px";
+      box.appendChild(glpEl("span", "sev " + t.k, t.n));
+      const ul = glpEl("ul"); ul.style.cssText = "padding-left:18px; font-size:.9rem; line-height:1.7; margin-top:6px;";
+      t.act.forEach(a=>ul.appendChild(glpEl("li", "", a)));
+      box.appendChild(ul); to.appendChild(box);
+    }
+
+    const fo = document.getElementById("sx-flag-out"); fo.innerHTML = "";
+    if (this.flags.length) {
+      const box = glpEl("div", "redflag");
+      box.appendChild(glpEl("h4", "", "Red flag present. What the labels say"));
+      const ul = glpEl("ul");
+      this.flags.forEach(k=>{
+        const f = GLP_FLAGS.find(x=>x.k === k);
+        const li = glpEl("li"); li.appendChild(glpEl("b", "", f.n + ". "));
+        li.appendChild(document.createTextNode(this.flagLines(f).join(" ")));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul); fo.appendChild(box);
+    }
+
+    const N = [];
+    if (this.sx.length) N.push("Side effect review" + (l ? " on " + l.n : "") + ": " + this.sx.join(", ") + ".");
+    if (t) N.push("Severity: " + t.n.toLowerCase() + ", " + t.d + ".");
+    if (this.flags.length) N.push("Red flags present: " + this.flags.map(k=>GLP_FLAGS.find(x=>x.k === k).n.toLowerCase()).join("; ") + ".");
+    else if (this.sx.length || t) N.push("Red flags asked about and absent: " + GLP_FLAGS.map(f=>f.n.toLowerCase()).join("; ") + ".");
+    const el = document.getElementById("sx-note");
+    el.textContent = N.length ? N.join("\n") : "Tap the symptoms and a severity. The note builds here.";
+  }
+};
+
+// ====================== VISIT VALUES (typed once) ======================
+// Weight and height mean the same thing on Start, Coverage and Protect, so a
+// value typed in one shows in the others. Memory only: nothing here is written
+// to storage, and New patient or a reload clears all three.
+const VISIT = {
+  groups: [["start-wt", "cov-wt", "pr-wt"], ["start-ht", "cov-ht", "pr-ht"]],
+  busy: false,
+  init(){
+    this.groups.forEach(ids=>ids.forEach(id=>{
+      const src = document.getElementById(id); if (!src) return;
+      src.addEventListener("input", ()=>{
+        if (this.busy) return;
+        this.busy = true;
+        ids.forEach(o=>{
+          const t = o === id ? null : document.getElementById(o);
+          if (t && t.value !== src.value) { t.value = src.value; t.dispatchEvent(new Event("input", {bubbles:true})); }
+        });
+        this.busy = false;
+      });
+    }));
+  }
+};
+
 // ====================== QUICK LAUNCHER ======================
 const Launcher = {
   items: [], sel: 0,
@@ -4550,6 +5294,12 @@ document.addEventListener("DOMContentLoaded", ()=>{
     const t = e.target;
     const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); Launcher.open(""); return; }
+    // Alt+1 to Alt+8 jump to the numbered tabs without leaving the keyboard.
+    if (e.altKey && !e.ctrlKey && !e.metaKey && /^Digit[1-8]$/.test(e.code)) {
+      const b = document.querySelectorAll("nav.tabs button")[Number(e.code.slice(5)) - 1];
+      if (b) { e.preventDefault(); b.click(); }
+      return;
+    }
     if (!typing && e.key === "." && !e.ctrlKey && !e.metaKey && !e.altKey &&
         !document.getElementById("overlay").classList.contains("open")) {
       e.preventDefault(); Launcher.open(".");
@@ -4574,10 +5324,20 @@ document.addEventListener("DOMContentLoaded", ()=>{
   if (typeof MONITOR !== "undefined") MONITOR.init();
   if (typeof PROTECT !== "undefined") PROTECT.init();
   if (typeof BILLING !== "undefined") BILLING.init();
+  if (typeof VISIT   !== "undefined") VISIT.init();
   renderAll();
   App.checkBackup();
-  // A colleague opening this for the first time lands on the guide, not on a wall of cards
-  if (FIRST_RUN) App.showTab("guide");
+  // A tab whose module has not been written yet says so instead of showing a blank page.
+  document.querySelectorAll("section.tab > div[id$='-body']").forEach(d=>{
+    if (!d.children.length && !d.textContent.trim()) {
+      const e = document.createElement("div"); e.className = "empty";
+      e.textContent = "This tab has not been built yet."; d.appendChild(e);
+    }
+  });
+  // A colleague opening this for the first time lands on the guide, not on a wall of cards.
+  // After that it reopens on the tab last used.
+  if (FIRST_RUN) { App.showTab("guide"); delete META.lastTab; saveState(); }
+  else if (META.lastTab && document.getElementById("tab-" + META.lastTab)) App.showTab(META.lastTab);
 });
 
 </script>
